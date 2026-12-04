@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>Technical Projects & Interactive Demos | Rohan Solanki – CSE</title>
+    <meta name="description" content="Explore Computer Science & Engineering projects by Rohan Solanki: JAMMY AI Study Assistant, Machine Learning House Worth Prediction, QR-Based Attendance System, and ESP32 IoT Fire Alarm.">
+    <meta name="keywords" content="Rohan Solanki Projects, JAMMY AI Study Assistant, House Worth Prediction Python ML, QR Attendance System Python, ESP32 Fire Alarm IoT">
+    <meta name="author" content="Rohan Solanki">
+    <link rel="canonical" href="https://rohan-solanki.github.io/RohanSolanki-/projects.html">
+
+    <meta property="og:title" content="Technical Projects & Live Simulators | Rohan Solanki">
+    <meta property="og:description" content="Interactive Machine Learning & ESP32 IoT simulators alongside Python software projects by Rohan Solanki.">
+    <meta property="og:image" content="https://rohan-solanki.github.io/RohanSolanki-/rohan-profile.jpg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #050a14;
+            --navy: #0b1324;
+            --emerald: #10b981;
+            --cyan: #06b6d4;
+            --blue: #3b82f6;
+            --amber: #f59e0b;
+            --danger: #ef4444;
+            --bg-light: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--emerald), var(--cyan), var(--blue));
+            width: 0%;
+            z-index: 999;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(5, 10, 20, 0.94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.18);
+            padding: 0.85rem 1.2rem;
+        }
+
+        .nav-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .nav-brand {
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1.18rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-brand .code-tag {
+            background: rgba(16, 185, 129, 0.16);
+            color: var(--emerald);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+        }
+
+        .nav-brand span.accent { color: var(--emerald); }
+
+        .nav-links {
+            display: flex;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.42rem 0.9rem;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(16, 185, 129, 0.15);
+            color: #ffffff;
+        }
+
+        .nav-links a.active { box-shadow: inset 0 -2px 0 var(--emerald); }
+
+        header {
+            background: radial-gradient(circle at top left, #0f2942 0%, var(--bg-dark) 75%);
+            color: #ffffff;
+            padding: 3.4rem 1.5rem 5rem;
+            text-align: center;
+        }
+
+        .pill {
+            display: inline-block;
+            background: rgba(6, 182, 212, 0.16);
+            border: 1px solid rgba(6, 182, 212, 0.45);
+            color: #67e8f9;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.3rem 0.95rem;
+            border-radius: 999px;
+            margin-bottom: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        header h1 {
+            font-size: 2.45rem;
+            font-weight: 800;
+            margin-bottom: 0.45rem;
+        }
+
+        header p {
+            color: #cbd5e1;
+            max-width: 680px;
+            margin: 0 auto;
+            font-size: 0.98rem;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: -2.7rem auto 4rem;
+            padding: 0 1.2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .project-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 1.85rem;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
+        }
+
+        .proj-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .proj-tag {
+            display: inline-block;
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 0.24rem 0.7rem;
+            border-radius: 6px;
+        }
+
+        .proj-year {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--muted);
+            background: #f1f5f9;
+            padding: 0.25rem 0.7rem;
+            border-radius: 6px;
+        }
+
+        .project-card h2 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 0.6rem;
+        }
+
+        .proj-points {
+            margin: 0.8rem 0 1.2rem 1.25rem;
+            color: #334155;
+            font-size: 0.93rem;
+        }
+
+        .proj-points li { margin-bottom: 0.42rem; }
+
+        /* Architecture Pipeline Box */
+        .pipeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.7rem;
+            background: #0b1221;
+            padding: 1.1rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+            color: #e2e8f0;
+        }
+
+        .pipe-step {
+            background: #131f35;
+            border: 1px solid #1e293b;
+            border-radius: 9px;
+            padding: 0.75rem;
+            text-align: center;
+        }
+
+        .pipe-step strong {
+            display: block;
+            color: var(--emerald);
+            font-size: 0.82rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .pipe-step span {
+            font-size: 0.76rem;
+            color: #94a3b8;
+        }
+
+        /* Interactive Demo Box */
+        .demo-panel {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 1.25rem;
+            margin-top: 1.15rem;
+        }
+
+        .demo-title {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .sim-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.9rem;
+            align-items: end;
+        }
+
+        .sim-field label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--muted);
+            margin-bottom: 0.3rem;
+        }
+
+        .sim-field input, .sim-field select {
+            width: 100%;
+            padding: 0.52rem 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            background: #ffffff;
+        }
+
+        .sim-result {
+            background: #070d19;
+            color: #6ee7b7;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            margin-top: 0.9rem;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        /* ESP32 Alert Indicator */
+        .esp-status {
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            margin-top: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .esp-safe {
+            background: #ecfdf5;
+            border: 1px solid #6ee7b7;
+            color: #065f46;
+        }
+
+        .esp-danger {
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: #991b1b;
+            animation: flashAlert 1s infinite;
+        }
+
+        @keyframes flashAlert {
+            50% { background: #fee2e2; }
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: #ffffff;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 680px) {
+            header h1 { font-size: 1.95rem; }
+            .project-card { padding: 1.35rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-brand">
+                <span class="code-tag mono">&lt;/&gt;</span> Rohan <span class="accent">Solanki</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="projects.html" class="active">Projects</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="credentials.html">Training &amp; Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+        <div class="pill">Software • AI/ML • Embedded IoT</div>
+        <h1>Technical Projects &amp; Interactive Architecture</h1>
+        <p>Hands-on engineering builds across Python automation, Machine Learning regression modeling, and ESP32 sensor systems</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Project 1: JAMMY AI Study Assistant -->
+        <article class="project-card">
+            <div class="proj-top">
+                <span class="proj-tag mono">Python • AI-Assisted Tool</span>
+                <span class="proj-year">2025</span>
+            </div>
+            <h2>1. JAMMY – AI Study Assistant</h2>
+            <p>An intelligent Python-based academic assistant built to help students break down complex engineering topics into structured explanations and concise revision notes.</p>
+            <ul class="proj-points">
+                <li><strong>Structured Query Resolution:</strong> Processes academic questions and formats outputs into easy-to-read bullet summaries and key definitions.</li>
+                <li><strong>Study &amp; Research Note Generator:</strong> Automates topic summarization to speed up exam preparation and technical documentation.</li>
+                <li><strong>Core Engineering:</strong> Implemented modular Python logic, prompt structuring, and clean CLI/text workflow handling.</li>
+            </ul>
+            <div class="pipeline mono">
+                <div class="pipe-step"><strong>01. Input Query</strong><span>Student Topic / Doubt</span></div>
+                <div class="pipe-step"><strong>02. Python Core</strong><span>Context &amp; Prompt Parser</span></div>
+                <div class="pipe-step"><strong>03. AI Engine</strong><span>Structured Reasoning</span></div>
+                <div class="pipe-step"><strong>04. Output</strong><span>Concise Study Notes</span></div>
+            </div>
+        </article>
+
+        <!-- Project 2: House Worth Prediction System + Live Simulator -->
+        <article class="project-card">
+            <div class="proj-top">
+                <span class="proj-tag mono">Python • Machine Learning (DUCAT Noida)</span>
+                <span class="proj-year">Jul 2025 – Aug 2025</span>
+            </div>
+            <h2>2. House Worth Prediction System</h2>
+            <p>A supervised Machine Learning regression model trained on real estate datasets during practical training at <strong>DUCAT, Noida</strong> to estimate property valuations based on key structural features.</p>
+            <ul class="proj-points">
+                <li><strong>Data Preprocessing Workflow:</strong> Handled missing values, feature scaling, and outlier cleaning for reliable model training.</li>
+                <li><strong>Regression Modeling:</strong> Trained and evaluated linear/multiple regression algorithms in Python to predict continuous price values.</li>
+                <li><strong>Interactive Model Simulator:</strong> Test a live simplified regression estimator below to see how area, bedrooms, and location tier influence predicted worth.</li>
+            </ul>
+
+            <!-- Live ML Price Estimator Demo -->
+            <div class="demo-panel">
+                <div class="demo-title">⚡ Interactive ML Valuation Simulator (Live Demo)</div>
+                <div class="sim-grid">
+                    <div class="sim-field">
+                        <label>Built-up Area (Sq. Ft.)</label>
+                        <input type="number" id="areaInput" value="1200" min="400" max="6000" oninput="predictHouse()">
+                    </div>
+                    <div class="sim-field">
+                        <label>Bedrooms (BHK)</label>
+                        <select id="bhkInput" onchange="predictHouse()">
+                            <option value="1">1 BHK</option>
+                            <option value="2" selected>2 BHK</option>
+                            <option value="3">3 BHK</option>
+                            <option value="4">4 BHK</option>
+                        </select>
+                    </div>
+                    <div class="sim-field">
+                        <label>Location Tier</label>
+                        <select id="locInput" onchange="predictHouse()">
+                            <option value="1.0">Suburban / Developing</option>
+                            <option value="1.35" selected>City Residential</option>
+                            <option value="1.75">Prime Metro Sector</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="sim-result mono">
+                    <span>Predicted Valuation Output:</span>
+                    <strong id="priceOut" style="font-size:1.1rem; color:#fbbf24;">₹ 52.80 Lakhs</strong>
+                </div>
+            </div>
+        </article>
+
+        <!-- Project 3: QR-Based Attendance System -->
+        <article class="project-card">
+            <div class="proj-top">
+                <span class="proj-tag mono">Python • Computer Vision &amp; CSV Automation</span>
+                <span class="proj-year">2025</span>
+            </div>
+            <h2>3. QR-Based Attendance System</h2>
+            <p>An automated contactless attendance tracking utility developed in Python that eliminates manual register errors by logging verified QR scans directly into structured CSV spreadsheets.</p>
+            <ul class="proj-points">
+                <li><strong>Instant QR Decoding:</strong> Scans unique student/employee QR badges and extracts ID and name metadata in real time.</li>
+                <li><strong>Duplicate Scan Prevention:</strong> Validates entry timestamps so the same ID is not logged twice within a single session.</li>
+                <li><strong>Automated CSV Export:</strong> Appends date, exact timestamp, and status directly into Excel-compatible <span class="mono">.csv</span> records.</li>
+            </ul>
+            <div class="pipeline mono">
+                <div class="pipe-step"><strong>01. QR Badge</strong><span>Unique Student ID</span></div>
+                <div class="pipe-step"><strong>02. Python Scanner</strong><span>Frame Decode &amp; Verify</span></div>
+                <div class="pipe-step"><strong>03. Timestamp</strong><span>System Clock Sync</span></div>
+                <div class="pipe-step"><strong>04. CSV Log</strong><span>attendance_log.csv</span></div>
+            </div>
+        </article>
+
+        <!-- Project 4: ESP32-Based Fire Alarm System + Interactive Sensor Simulator -->
+        <article class="project-card">
+            <div class="proj-top">
+                <span class="proj-tag mono">ESP32 • IoT &amp; Arduino IDE</span>
+                <span class="proj-year">2024</span>
+            </div>
+            <h2>4. ESP32-Based Fire Alarm &amp; Safety Prototype</h2>
+            <p>An embedded IoT safety system built around the <strong>ESP32 microcontroller</strong> and gas/smoke detection sensors (MQ-series) for rapid hazard detection and real-time alerting.</p>
+            <ul class="proj-points">
+                <li><strong>Hardware Integration &amp; Calibration:</strong> Interfaced analog/digital gas &amp; smoke sensors with ESP32 GPIO pins and calibrated threshold baselines.</li>
+                <li><strong>Firmware Programming:</strong> Developed low-latency C/C++ firmware in <strong>Arduino IDE</strong> for continuous environmental monitoring.</li>
+                <li><strong>Interactive Sensor Threshold Test:</strong> Move the smoke/gas PPM slider below to simulate the ESP32 microcontroller trigger logic.</li>
+            </ul>
+
+            <!-- Live ESP32 Sensor Simulator -->
+            <div class="demo-panel">
+                <div class="demo-title">🔥 ESP32 Smoke/Gas Sensor Threshold Simulator</div>
+                <div class="sim-field">
+                    <label>Simulated Sensor Reading: <strong id="ppmVal" class="mono">140 PPM</strong> (Safe Threshold &lt; 300 PPM)</label>
+                    <input type="range" id="ppmSlider" min="50" max="800" value="140" oninput="updateEsp()">
+                </div>
+                <div id="espBox" class="esp-status esp-safe mono">
+                    [ESP32 STATUS: NORMAL] Air Quality Safe • Buzzer: OFF • Wi-Fi Telemetry: Standby
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Rohan Solanki • Technical Projects &amp; Systems • Aligarh, Uttar Pradesh, India</p>
+    </footer>
+
+    <script>
+        // Scroll Progress
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById('scrollProgress').style.width = (winScroll / height) * 100 + '%';
+        });
+
+        // House Worth ML Estimator
+        function predictHouse() {
+            const area = parseFloat(document.getElementById('areaInput').value) || 1000;
+            const bhk = parseInt(document.getElementById('bhkInput').value);
+            const loc = parseFloat(document.getElementById('locInput').value);
+            const baseLakhs = (area * 0.028 + bhk * 3.2) * loc;
+            document.getElementById('priceOut').textContent = "₹ " + baseLakhs.toFixed(2) + " Lakhs";
+        }
+
+        // ESP32 Sensor Simulator
+        function updateEsp() {
+            const ppm = parseInt(document.getElementById('ppmSlider').value);
+            document.getElementById('ppmVal').textContent = ppm + " PPM";
+            const box = document.getElementById('espBox');
+            if (ppm >= 300) {
+                box.className = "esp-status esp-danger mono";
+                box.textContent = `[ESP32 ALERT: SMOKE/GAS DETECTED (${ppm} PPM)] Buzzer: ACTIVE • Emergency Alert Triggered!`;
+            } else {
+                box.className = "esp-status esp-safe mono";
+                box.textContent = `[ESP32 STATUS: NORMAL (${ppm} PPM)] Air Quality Safe • Buzzer: OFF • Monitoring Active`;
+            }
+        }
+    </script>
+</body>
+</html>
